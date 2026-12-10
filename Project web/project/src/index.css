@@ -1,0 +1,242 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  font-family: 'Prompt', sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  min-height: 100vh;
+}
+
+body {
+  font-family: 'Prompt', sans-serif;
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary-600 text-white font-semibold rounded-lg px-4 py-2.5 transition-all duration-200 hover:bg-primary-700 active:bg-primary-800 focus:outline-none focus:ring-2 focus:ring-primary-400 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  .btn-secondary {
+    @apply bg-white text-primary-600 font-semibold rounded-lg px-4 py-2.5 border-2 border-primary-500 transition-all duration-200 hover:bg-primary-50 active:bg-primary-100 focus:outline-none focus:ring-2 focus:ring-primary-400 focus:ring-offset-2;
+  }
+
+  .btn-danger {
+    @apply bg-error-500 text-white font-semibold rounded-lg px-4 py-2.5 transition-all duration-200 hover:bg-error-600 active:bg-error-700 focus:outline-none focus:ring-2 focus:ring-error-400 focus:ring-offset-2;
+  }
+
+  .input-field {
+    @apply w-full rounded-lg border border-gray-300 bg-white px-4 py-2.5 text-gray-900 placeholder-gray-400 transition-all duration-200 focus:border-primary-500 focus:outline-none focus:ring-2 focus:ring-primary-200;
+  }
+
+  .card {
+    @apply bg-white rounded-xl shadow-sm border border-gray-100 p-6;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-pending {
+    @apply bg-warning-100 text-warning-700;
+  }
+
+  .badge-approved {
+    @apply bg-success-100 text-success-700;
+  }
+
+  .badge-rejected {
+    @apply bg-error-100 text-error-700;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d64b7e;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #982247;
+}
+
+/* Animation utilities */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideIn {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.3s ease-out;
+}
+
+.animate-slide-in {
+  animation: slideIn 0.3s ease-out;
+}
+
+.animate-scale-in {
+  animation: scaleIn 0.2s ease-out;
+}
+
+/* Restrained motion for the public landing page. */
+.landing-header {
+  animation: landingDrop 550ms cubic-bezier(.2,.75,.25,1) both;
+}
+
+.hero-copy > * {
+  animation: landingRise 700ms cubic-bezier(.2,.75,.25,1) both;
+}
+
+.hero-copy > *:nth-child(2) { animation-delay: 90ms; }
+.hero-copy > *:nth-child(3) { animation-delay: 170ms; }
+.hero-copy > *:nth-child(4) { animation-delay: 250ms; }
+.hero-copy > *:nth-child(5) { animation-delay: 320ms; }
+
+.hero-visual {
+  animation: landingRise 850ms cubic-bezier(.2,.75,.25,1) 120ms both;
+  perspective: 1000px;
+}
+
+.hero-panel {
+  transform: rotateY(-2deg) rotateX(1deg);
+  transition: transform 500ms cubic-bezier(.2,.75,.25,1), box-shadow 500ms ease;
+}
+
+.hero-visual:hover .hero-panel {
+  transform: rotateY(0) rotateX(0) translateY(-3px);
+  box-shadow: 0 28px 70px -34px rgb(15 23 42 / 24%);
+}
+
+.hero-orbit {
+  position: absolute;
+  z-index: -1;
+  width: 24rem;
+  height: 24rem;
+  border: 1px solid rgb(148 163 184 / 14%);
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+.hero-orbit-one {
+  top: 3rem;
+  right: -10rem;
+  animation: orbitFloat 16s ease-in-out infinite alternate;
+}
+
+.hero-orbit-two {
+  bottom: -17rem;
+  left: -10rem;
+  width: 32rem;
+  height: 32rem;
+  animation: orbitFloat 20s ease-in-out infinite alternate-reverse;
+}
+
+.landing-cta,
+.landing-secondary,
+.stage-row,
+.feature-card {
+  transition: transform 220ms ease, box-shadow 220ms ease, border-color 220ms ease, background-color 220ms ease;
+}
+
+.landing-cta:hover,
+.landing-secondary:hover {
+  transform: translateY(-2px);
+}
+
+.landing-cta:active,
+.landing-secondary:active {
+  transform: translateY(0) scale(.985);
+}
+
+.landing-cta:focus-visible,
+.landing-secondary:focus-visible,
+.landing-page header a:focus-visible {
+  outline: 3px solid rgb(189 49 95 / 40%);
+  outline-offset: 3px;
+}
+
+.stage-row:hover {
+  transform: translateX(4px);
+  background-color: rgb(255 245 248);
+  box-shadow: 0 8px 22px -16px rgb(15 23 42 / 25%);
+}
+
+.stage-row:hover .stage-icon {
+  transform: rotate(-4deg) scale(1.06);
+}
+
+.stage-icon { transition: transform 220ms ease; }
+
+.landing-about .about-heading,
+.landing-about .feature-card,
+.landing-about .trust-note {
+  animation: landingRise 650ms cubic-bezier(.2,.75,.25,1) both;
+  animation-timeline: view();
+  animation-range: entry 0% entry 35%;
+}
+
+.landing-about .feature-card:nth-child(2) { animation-delay: 80ms; }
+.landing-about .feature-card:nth-child(3) { animation-delay: 160ms; }
+
+.feature-card:hover {
+  transform: translateY(-5px);
+  border-color: rgb(249 205 220);
+  box-shadow: 0 18px 40px -28px rgb(15 23 42 / 28%);
+}
+
+@keyframes landingRise {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes landingDrop {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes orbitFloat {
+  from { transform: translate3d(0, 0, 0) rotate(0deg); }
+  to { transform: translate3d(10px, -16px, 0) rotate(12deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
